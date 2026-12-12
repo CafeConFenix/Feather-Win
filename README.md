@@ -21,7 +21,7 @@ Double-click `build.bat` (needs Python; Inno Setup 6 optional). Output in `dist\
 ## Build on GitHub (automatic releases)
 ```
 git init && git add . && git commit -m "FeatherWin"
-git branch -M main && git remote add origin https://github.com/YOU/FeatherWin.git && git push -u origin main
+git branch -M main && git remote add origin https://github.com/CafeConFenix/Feather-Win.git && git push -u origin main
 ```
 From then on, every push to `main` that changes the program builds `FeatherWin.exe` (portable), `FeatherWin-Setup.exe` and `SHA256SUMS.txt`
 and publishes them as a new GitHub Release by itself (tag `v<version>-build<N>`). Bump `__version__` in `featherwin/__init__.py` for a new version number.
