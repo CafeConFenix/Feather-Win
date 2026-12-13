@@ -1,7 +1,7 @@
 name: Build and Release
 
 # Every push to main that changes the program builds it and publishes a GitHub Release automatically.
-# Pushing a tag like v2.1.0 publishes a release with exactly that tag. You can also run it by hand from the Actions tab.
+# Version tags must match featherwin/__init__.py. Main-branch pushes publish numbered build releases.
 on:
   push:
     branches: [main]
@@ -11,7 +11,6 @@ on:
       - "assets/**"
       - "installer/**"
       - "run.py"
-      - ".github/workflows/build.yml"
   workflow_dispatch:
 
 permissions:
@@ -37,7 +36,12 @@ jobs:
         shell: pwsh
         run: |
           $base = (Select-String -Path featherwin/__init__.py -Pattern '__version__\s*=\s*"([^"]+)"').Matches[0].Groups[1].Value
-          if ($env:GITHUB_REF -like 'refs/tags/v*') { $tag = $env:GITHUB_REF_NAME } else { $tag = "v$base-build$env:GITHUB_RUN_NUMBER" }
+          if ($env:GITHUB_REF -like 'refs/tags/v*') {
+            $tag = $env:GITHUB_REF_NAME
+            if ($tag -ne "v$base") { throw "Tag $tag must match source version v$base. Update featherwin/__init__.py first." }
+          } else {
+            $tag = "v$base-build$env:GITHUB_RUN_NUMBER"
+          }
           "base=$base" >> $env:GITHUB_OUTPUT
           "tag=$tag" >> $env:GITHUB_OUTPUT
           Write-Host "Version $base, release tag $tag"
