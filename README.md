@@ -25,6 +25,6 @@ git branch -M main && git remote add origin https://github.com/CafeConFenix/Feat
 ```
 From then on, every push to `main` that changes the program builds `FeatherWin.exe` (portable), `FeatherWin-Setup.exe` and `SHA256SUMS.txt`
 and publishes them as a new GitHub Release by itself (tag `v<version>-build<N>`). Bump `__version__` in `featherwin/__init__.py` for a new version number.
-To publish an exact version: `git tag v2.1.0 && git push origin v2.1.0`. You can also run *Build and Release* manually from the Actions tab.
+To publish a new base version, first update `__version__` in `featherwin/__init__.py`, commit and push it to `main`; the workflow publishes a tag in the form `v<version>-build<N>`. The current source version is `2.0.0`. You can also run *Build and Release* manually from the Actions tab. Avoid pushing a different exact-version tag unless the source version and installer metadata have been updated together.
 
 MIT licensed (see LICENSE). Use at your own risk: FeatherWin changes Windows settings, so create a restore point first (it does this automatically).
